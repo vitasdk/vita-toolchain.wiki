@@ -1,4 +1,4 @@
-Below are some major and minor tasks for the VitaSDK project (including but not limited to vita-toolchain). They are a good starting point for getting into helping the Vita homebrew community. The tasks are sorted by difficulty. Items marked (*) means it is recommended you actually own a hacked Vita to test with. In each category, the tasks are sorted by priority.
+Below are some major and minor tasks for the VitaSDK project (including but not limited to vita-toolchain). They are a good starting point for getting into helping the Vita homebrew community. The tasks are sorted by difficulty then by priority. Items marked (*) means it is recommended you actually own a hacked Vita to test with.
 
 ## Starter
 
