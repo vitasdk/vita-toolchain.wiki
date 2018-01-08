@@ -26,6 +26,10 @@ For some reason, if we do not align code segments to 0x1000, it doesn't work on 
 
 Due to how `strip` works, relocation information (needed by `vita-elf-create`) is stripped along with debug info and symbols. The task here is to figure out a way of invoking `strip` correctly or patching `strip` to work with vitasdk and including it in our build scripts.
 
+### Update newlib
+
+Update the newlib with the latest upstream. This should just be merging our changes with the latest newlib.
+
 ### Swap terms "module" and "library" in source
 
 https://github.com/vitasdk/vita-toolchain/issues/48
