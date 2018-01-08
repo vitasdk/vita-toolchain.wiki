@@ -73,3 +73,13 @@ This requires first reverse engineering Vita GPU (SGX543MP4+)'s shaders or the s
 ### (*) Improving GDB
 
 We have a gdb port in progress however it lacks features for setting watchpoints or finding more thread information. Such tasks requires reverse engineering the Vita kernel to understand how the kernel handles memory management and threads. We also need to improve network latency for gdb which requires reverse engineering the network stack to figure out why kernel sockets are so slow.
+
+### Automated unit-testing on a real PS Vita
+
+Currently we only try to compile samples in the automated testing. This is not enough because changes (especially to newlib) can break homebrews without our knowledge.
+
+This task has several components:
+1) Create unit tests that can be run on a real Vita to make sure that the different APIs behave properly.
+2) Design a server homebrew that listens, run executables that it receives, and send back the output or the crash dump. It needs to be robust enough so that it recovers from most crashes (exception handler), and automatically restart if a unrecoverable hangup is detected.
+3) Run this homebrew on a real PS Vita (PSTV is advised) and expose it to the internet. Some authentication mechanism should be put in place to avoid usage by malicious parties. A NAND backup is recommended so that any serious error can be recovered from.
+4) Integrate it into Travis-CI so that the unit tests are run every time a modification is made to the toolchain (and maybe the SDK).
