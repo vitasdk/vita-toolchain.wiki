@@ -62,6 +62,10 @@ https://github.com/vitasdk/vita-toolchain/issues/47
 
 `vita-elf-create` is pretty complex and not really tested. We should write unit tests for key functions based on the kinds of legal ELFs. The implementation is expected to know or learn the ELF format well enough to understand what goes into the tests.
 
+### Automatically call `pthread_init()` on main thread
+
+Several things such as C++ exceptions and `std::thread` don't work unless [some workaround is used](https://github.com/vitasdk/vita-toolchain/issues/103) so that `pthread_init()` is called on main thread. This should be fixed as this is inconvenient.
+
 ## Large
 
 These are significant tasks that require domain specific knowledge as well as time to build a complex system.
