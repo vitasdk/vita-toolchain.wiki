@@ -74,7 +74,7 @@ This requires first reverse engineering Vita GPU (SGX543MP4+)'s shaders or the s
 
 We have a gdb port in progress however it lacks features for setting watchpoints or finding more thread information. Such tasks requires reverse engineering the Vita kernel to understand how the kernel handles memory management and threads. We also need to improve network latency for gdb which requires reverse engineering the network stack to figure out why kernel sockets are so slow.
 
-### Automated unit-testing on a real PS Vita
+### (*) Automated unit-testing on a real PS Vita
 
 Currently the toolchain can break without us knowing when changes are introduced (especially to newlib). Indeed samples are compiled, but no further tests are run.
 
