@@ -1,4 +1,4 @@
-Below are some major and minor tasks for the VitaSDK project (including but not limited to vita-toolchain). They are a good starting point for getting into helping the Vita homebrew community. The tasks are sorted by difficulty. Items marked (*) means it is recommended you actually own a hacked Vita to test with.
+Below are some major and minor tasks for the VitaSDK project (including but not limited to vita-toolchain). They are a good starting point for getting into helping the Vita homebrew community. The tasks are sorted by difficulty. Items marked (*) means it is recommended you actually own a hacked Vita to test with. In each category, the tasks are sorted by priority.
 
 ## Starter
 
@@ -22,8 +22,35 @@ https://github.com/vitasdk/vita-toolchain/issues/89
 
 For some reason, if we do not align code segments to 0x1000, it doesn't work on the Vita. There doesn't seem to be any problem in the Vita's loader but some issue with how the ELF is laid out which confuses the Vita. Setting alignment to 0x1000 mitigates the issue but this results in bloated ELF files (when not compressed). It would be nice to figure out the root cause and fix it. This might be more work than estimated due to the unknown nature of the cause.
 
+### (*) Fix debug/symbol stripping
+
+Due to how `strip` works, relocation information (needed by `vita-elf-create`) is stripped along with debug info and symbols. The task here is to figure out a way of invoking `strip` correctly or patching `strip` to work with vitasdk and including it in our build scripts.
+
 ### Swap terms "module" and "library" in source
 
 https://github.com/vitasdk/vita-toolchain/issues/48
 
 This is a simple yet annoying one. Early on, we used "module" and "library" to mean different things and later on swapped the definitions. Even though this was confusing, we agreed it was more consistent with other usage of these terms. This change was made early on so most people don't even know about this but there might be older references in the code that uses the old meaning (like names of structs and variables and such). This would be a good excuse to read through all the source code and fix the names.
+
+## Medium
+
+These are tasks that will require good familiarity as well as time, but are not structurally complex.
+
+### Improve NID database
+
+https://github.com/vitasdk/vita-headers/issues/271
+
+There are a couple of issues with how the NID database works today. The first is that we do not support de-mangled C++ names. The database served the dual purpose in documentation reversed Vita functions as well as used in linking homebrew. If we store the mangled name, it works for the second purpose (this is what we currently do). If we store the de-mangled name, it works for the first purpose, but we would need extra work in `vita-elf-create` to generate the right mangled names.
+
+Another issue is that certain symbols (specifically in `SceLibc`) collide with newlib and thus cannot be included in the database. We need some mechanism to "ignore" them in the stub creation or some other way to resolve this problem.
+
+### Improve build times
+
+Currently autobuilds in travis takes multiple hours because it always builds an entire toolchain (binutils, gcc, etc) from scratch when anything changes. Most components like binutils/gcc hardly change and most of the time it's only the vita-toolchain or vita-headers that change. We should identify these cases and not rebuild everything.
+
+### Unit tests
+
+https://github.com/vitasdk/vita-toolchain/issues/47
+
+`vita-elf-create` is pretty complex and not really tested. We should write unit tests for key functions based on the kinds of legal ELFs. The implementation is expected to know or learn the ELF format well enough to understand what goes into the tests.
+
