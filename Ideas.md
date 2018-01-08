@@ -44,6 +44,14 @@ There are a couple of issues with how the NID database works today. The first is
 
 Another issue is that certain symbols (specifically in `SceLibc`) collide with newlib and thus cannot be included in the database. We need some mechanism to "ignore" them in the stub creation or some other way to resolve this problem.
 
+We can also play around with db.yml improvements such as seeing if we can introduce additional information to the database (such as comments or call prototypes) that might help in reverse engineering or other non-linking tasks that uses the db.
+
+### Update NID database with new names
+
+https://github.com/vitasdk/vita-headers/issues/108
+
+We reversed many kernel functions that have not made it into db.yml. We should write a script that can scrape the NIDs from the HENkaku wiki and update the db.yml accordingly. This would mostly help keep things consistent.
+
 ### Improve build times
 
 Currently autobuilds in travis takes multiple hours because it always builds an entire toolchain (binutils, gcc, etc) from scratch when anything changes. Most components like binutils/gcc hardly change and most of the time it's only the vita-toolchain or vita-headers that change. We should identify these cases and not rebuild everything.
