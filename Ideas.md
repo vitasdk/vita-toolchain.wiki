@@ -54,3 +54,14 @@ https://github.com/vitasdk/vita-toolchain/issues/47
 
 `vita-elf-create` is pretty complex and not really tested. We should write unit tests for key functions based on the kinds of legal ELFs. The implementation is expected to know or learn the ELF format well enough to understand what goes into the tests.
 
+## Large
+
+These are significant tasks that require domain specific knowledge as well as time to build a complex system.
+
+### Open source shader compiler
+
+This requires first reverse engineering Vita GPU (SGX543MP4+)'s shaders or the shader compiler. This itself is a lot of work. Then build a compiler for it in Cg.
+
+### Improving GDB
+
+We have a gdb port in progress however it lacks features for setting watchpoints or finding more thread information. Such tasks requires reverse engineering the Vita kernel to understand how the kernel handles memory management and threads. We also need to improve network latency for gdb which requires reverse engineering the network stack to figure out why kernel sockets are so slow.
