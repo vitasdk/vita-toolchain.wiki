@@ -74,6 +74,16 @@ Several things such as C++ exceptions and `std::thread` don't work unless [some 
 
 These are significant tasks that require domain specific knowledge as well as time to build a complex system.
 
+### Reverse engineering more kernel APIs
+
+This is an endless task as we try to gain more knowledge on how the system works in order to build a better SDK. The main task here is just reading assembly code dumped from the Vita, reversing function prototypes, and documenting how things work. We hardly have any info on low-level IO and drivers.
+
+### Implement an taiHEN events system
+
+https://github.com/yifanlu/taiHEN/issues/70#issuecomment-312035527
+
+taiHEN is a system level function hooking and patching system. It allows us to write mods to system modules without having to modify any existing (signed) code on the system. Currently, it allows us to "hook" function calls as well as "inject" code/data arbitrarily. We would like to extend the system to support running code at predefined "events" (such as when a new module is loaded).
+
 ### Open source shader compiler
 
 This requires first reverse engineering Vita GPU (SGX543MP4+)'s shaders or the shader compiler. This itself is a lot of work. Then build a compiler for it in Cg.
