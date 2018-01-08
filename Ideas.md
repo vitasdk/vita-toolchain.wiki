@@ -76,7 +76,7 @@ We have a gdb port in progress however it lacks features for setting watchpoints
 
 ### Automated unit-testing on a real PS Vita
 
-Currently we only try to compile samples in the automated testing. This is not enough because changes (especially to newlib) can break homebrews without our knowledge.
+Currently the toolchain can break without us knowing when changes are introduced (especially to newlib). Indeed samples are compiled, but no further tests are run.
 
 This task has several components:
 1) Create unit tests that can be run on a real Vita to make sure that the different APIs behave properly.
